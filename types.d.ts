@@ -4,12 +4,14 @@
  */
 type Plans = {
 	body?: {
-		id: string;
-		title: string;
-		fee: number;
-		description: string;
-		coverImageUrl: string;
-	}[];
+		plans: {
+			id: string;
+			title: string;
+			fee: number;
+			description: string;
+			coverImageUrl: string;
+		}[];
+	};
 };
 
 /**
@@ -18,10 +20,12 @@ type Plans = {
  */
 type Tags = {
 	body?: {
-		tag: string;
-		count: number;
-		coverImageUrl: string;
-	}[];
+		featuredTags: {
+			tag: string;
+			count: number;
+			coverImageUrl: string;
+		}[];
+	};
 };
 
 /**
