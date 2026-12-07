@@ -1,4 +1,4 @@
-# fanbox-downloader
+# 概要
 
 https://github.com/furubarug/fanbox-downloader からのforkです
 
