@@ -1,15 +1,6 @@
 # fanbox-downloader
-pixiv FANBOXの投稿を投稿毎にフォルダ分け → ZIPとして一括ダウンロードするブックマークレット
 
-自分用、性欲駆動開発
-
-### 使い方
-- https://furubarug.github.io/fanbox-downloader/
-
-↓ブックマークレット
-```
-javascript:import("https://furubarug.github.io/fanbox-downloader/fanbox-downloader.min.js").then(m=>m.main()).catch(e=>alert(`エラー出た(${e})`));
-```
+https://github.com/furubarug/fanbox-downloader からのforkです
 
 ### 既知の問題
 - 4GB超えるとZIP解凍時にエラーが出る（解凍ファイルに問題はないけど、うるさいツールだと解凍してくれないかも）
