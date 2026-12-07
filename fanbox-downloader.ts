@@ -130,7 +130,7 @@ async function searchBy(
 	}
 	const plans = DownloadManage.utils.httpGetAs<Plans>(
 		`https://api.fanbox.cc/plan.listCreator?creatorId=${creatorId}`,
-	).body;
+	).body?.plans;
 	const feeMapper = new Map<number, string>();
 	plans?.forEach((plan) => feeMapper.set(plan.fee, plan.title));
 	const downloadSettings = new DownloadManage(creatorId, feeMapper);
@@ -138,7 +138,7 @@ async function searchBy(
 	const definedTags =
 		DownloadManage.utils
 			.httpGetAs<Tags>(`https://api.fanbox.cc/tag.getFeatured?creatorId=${creatorId}`)
-			.body?.map((tag) => tag.tag) ?? [];
+			.body?.featuredTags?.map((tag) => tag.tag) ?? [];
 	downloadSettings.addTags(...definedTags);
 	if (postId) addByPostInfo(downloadSettings, getPostInfoById(postId));
 	else await getItemsById(downloadSettings);
@@ -160,9 +160,9 @@ async function getItemsById(downloadManage: DownloadManage) {
 			downloadManage.setLimit(limit);
 		}
 	}
-	const urls = DownloadManage.utils.httpGetAs<{ body: string[] }>(
+	const urls = DownloadManage.utils.httpGetAs<{ body: { pageUrls: string[] } }>(
 		`https://api.fanbox.cc/post.paginateCreator?creatorId=${downloadManage.userId}`,
-	).body;
+	).body.pageUrls;
 	for (let i = 0; i < urls.length; i++) {
 		console.log(`${i + 1}回目`);
 		await addByPostListUrl(downloadManage, urls[i]);
@@ -176,7 +176,7 @@ async function getItemsById(downloadManage: DownloadManage) {
  * @param url
  */
 async function addByPostListUrl(downloadManage: DownloadManage, url: string): Promise<void> {
-	const postList = DownloadManage.utils.httpGetAs<{ body: PostInfo[] }>(url).body;
+	const postList = DownloadManage.utils.httpGetAs<{ body: { posts: PostInfo[] } }>(url).body.posts;
 	console.log(`投稿の数:${postList.length}`);
 	for (const post of postList) {
 		if (downloadManage.isLimitValid()) {
@@ -195,9 +195,9 @@ async function addByPostListUrl(downloadManage: DownloadManage, url: string): Pr
  * @param postId 投稿ID
  */
 function getPostInfoById(postId: string): PostInfo | undefined {
-	return DownloadManage.utils.httpGetAs<{ body?: PostInfo }>(
+	return DownloadManage.utils.httpGetAs<{ body?: { post: PostInfo } }>(
 		`https://api.fanbox.cc/post.info?postId=${postId}`,
-	).body;
+	).body?.post;
 }
 
 /**
